@@ -36,7 +36,7 @@ app.get("/api/items", (req, res) => {
         AND (? = '' OR type = ?)
         AND (? = '' OR status = ?)
         ORDER BY id DESC
-    `).all(search, search, type, type, status, status);
+    `).all(search.trim(), search.trim(), type, type, status, status);
 
     res.json(items);
 });
@@ -139,7 +139,7 @@ app.post("/api/items", (req, res) => {
 
     res.status(201).json(item);
 });
-
+app.use("/api", require("./admin"));
 // Controlled error handling
 app.use((err, req, res, next) => {
     console.error(err.message);
