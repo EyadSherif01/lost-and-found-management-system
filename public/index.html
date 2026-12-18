@@ -56,6 +56,21 @@
 
             <form id="reportForm" method="post">
 
+                <label for="studentName">Student Name</label>
+<input id="studentName" name="studentName"
+    placeholder="Enter your full name"
+    maxlength="100" required>
+
+<label for="studentEmail">University Email</label>
+<input id="studentEmail" name="studentEmail"
+    type="email"
+    placeholder="name@msa.edu.eg"
+    maxlength="254" required>
+
+<small>
+    Your contact information is only available to the admin.
+</small>
+
                 <label for="itemName">Item Name</label>
                 <input id="itemName" name="name"
                     placeholder="e.g. Wallet, AirPods, Calculator"
@@ -120,6 +135,6 @@
     <footer>
         <p>CampusFind - MSA University</p>
     </footer>
-
+    <script src="script.js"></script>
 </body>
 </html>
