@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusFind | MSA University</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>CampusFind</h1>
+        <p>MSA University Lost and Found</p>
+
+        <nav>
+            <a href="#browse">Browse Items</a>
+            <a href="#report">Report an Item</a>
+            <a href="#admin">Admin</a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Browse Items -->
+        <section id="browse">
+
+            <h2>Lost and Found Items</h2>
+
+            <label for="search">Search Items</label>
+            <input id="search" type="search"
+                placeholder="Search by item name or location">
+
+            <label for="filter">Report Type</label>
+            <select id="filter">
+                <option value="">All Items</option>
+                <option value="Lost">Lost Items</option>
+                <option value="Found">Found Items</option>
+            </select>
+
+            <label for="statusFilter">Status</label>
+            <select id="statusFilter">
+                <option value="">All Statuses</option>
+                <option value="Open">Open</option>
+                <option value="Returned">Returned</option>
+            </select>
+
+            <div id="itemsList" aria-live="polite"></div>
+
+        </section>
+
+        <!-- Report an Item -->
+        <section id="report">
+
+            <h2>Report an Item</h2>
+
+            <form id="reportForm" method="post">
+
+                <label for="itemName">Item Name</label>
+                <input id="itemName" name="name"
+                    placeholder="e.g. Wallet, AirPods, Calculator"
+                    maxlength="100" required>
+
+                <label for="type">Report Type</label>
+                <select id="type" name="type" required>
+                    <option value="Lost">Lost</option>
+                    <option value="Found">Found</option>
+                </select>
+
+                <label for="description">Description</label>
+                <textarea id="description" name="description"
+                    placeholder="Describe the item"
+                    maxlength="500" required></textarea>
+
+                <label for="location">Location</label>
+                <input id="location" name="location"
+                    placeholder="e.g. D101 or Food Court beside Padel"
+                    maxlength="150" required>
+
+                <label for="date">Date</label>
+                <input id="date" name="date"
+                    type="date" required>
+
+                <button type="submit">Submit Report</button>
+
+            </form>
+
+            <p id="message" role="status"></p>
+
+        </section>
+
+        <!-- Admin Login -->
+        <section id="admin">
+
+            <h2>Admin Login</h2>
+
+            <form id="loginForm" method="post">
+
+                <label for="username">Username</label>
+                <input id="username" name="username"
+                    autocomplete="username" required>
+
+                <label for="password">Password</label>
+                <input id="password" name="password"
+                    type="password"
+                    autocomplete="current-password" required>
+
+                <button type="submit">Login</button>
+
+            </form>
+
+            <p id="loginMessage" role="status"></p>
+
+            <div id="adminPanel" hidden></div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        <p>CampusFind - MSA University</p>
+    </footer>
+
+</body>
+</html>
